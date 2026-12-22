@@ -26,7 +26,6 @@ default = []
 
 [dependencies]
 alloy_ext = { workspace = true }
-chrono = { workspace = true }
 kamu_node_api_client = { workspace = true }
 molecule_contracts = { workspace = true }
 molecule_ocl = { workspace = true, default-features = false, features = [
@@ -39,6 +38,7 @@ alloy = { workspace = true }
 async-trait = { workspace = true }
 axum = { workspace = true }
 eyre = { workspace = true }
+jiff = { workspace = true }
 prometheus = { workspace = true }
 rustls = { workspace = true }
 serde = { workspace = true }
@@ -59,7 +59,7 @@ clap = { version = "4", default-features = false, features = [
     "usage",
     "wrap_help",
 ] }
-dotenv = { version = "0.15", default-features = false, features = [] }
+dotenvy = { version = "0.15", default-features = false }
 color-eyre = { version = "0.6", default-features = false, features = [
     "capture-spantrace",
     "track-caller",

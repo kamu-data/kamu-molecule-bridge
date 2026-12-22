@@ -5,8 +5,8 @@ use std::sync::Arc;
 use alloy::primitives::{Address, Log};
 use alloy::providers::DynProvider;
 use alloy_ext::prelude::*;
-use chrono::{DateTime, Utc};
 use eyre::bail;
+use jiff::Timestamp;
 use kamu_node_api_client::*;
 use molecule_contracts::prelude::*;
 use molecule_contracts::safe::parse_safe_removed_owner_event;
@@ -50,7 +50,7 @@ pub struct App {
 
 #[derive(Debug, Default, Serialize)]
 pub struct AppState {
-    molecule_projects_last_requested_at: Option<DateTime<Utc>>,
+    molecule_projects_last_requested_at: Option<Timestamp>,
     molecule_projects_last_seen_offset: Option<u64>,
     molecule_projects_last_seen_head: Option<Multihash>,
 
@@ -60,7 +60,7 @@ pub struct AppState {
 
     multisig: HashMap<Address, Option<MultisigState>>,
 
-    access_changes: HashMap<DateTime<Utc>, AccessChanges>,
+    access_changes: HashMap<Timestamp, AccessChanges>,
 }
 
 #[derive(Debug, Serialize)]
@@ -233,7 +233,10 @@ impl App {
             let last_requested_at = writable_state
                 .molecule_projects_last_requested_at
                 .unwrap_or_default();
-            (Utc::now() - last_requested_at).num_seconds().try_into()?
+            Timestamp::now()
+                .duration_since(last_requested_at)
+                .as_secs()
+                .try_into()?
         };
         let interval = self.config.molecule_projects_loading_interval_in_secs;
 
@@ -247,7 +250,7 @@ impl App {
                 ocl_changes.changed_files = changed_files;
             }
 
-            writable_state.molecule_projects_last_requested_at = Some(Utc::now());
+            writable_state.molecule_projects_last_requested_at = Some(Timestamp::now());
         }
 
         self.interval_access_applying(
@@ -695,7 +698,7 @@ impl App {
                 let symbol = &off_chain_ocl_project.entry.symbol;
 
                 app_state.access_changes.insert(
-                    Utc::now(),
+                    Timestamp::now(),
                     AccessChanges {
                         reason: format!("OCL ({ocl_id}/{symbol}) interval update"),
                         operations: operations.clone(),
@@ -866,7 +869,7 @@ impl App {
             // Apply operations
             if !operations.is_empty() {
                 app_state.access_changes.insert(
-                    Utc::now(),
+                    Timestamp::now(),
                     AccessChanges {
                         reason: format!("OCL ({ocl_id}/{symbol}) initial update"),
                         operations: operations.clone(),

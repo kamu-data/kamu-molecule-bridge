@@ -55,15 +55,12 @@ axum = { version = "0.8", default-features = false, features = [
     "http1",
     "tokio",
 ] }
-chrono = { version = "0.4", default-features = false, features = [
-    "now",
-    "serde",
-] }
 eyre = { version = "0.6", default-features = false, features = [
     "track-caller",
 ] }
 futures = { version = "0.3", default-features = false, features = ["std"] }
 indoc = { version = "2", default-features = false }
+jiff = { version = "1", default-features = false, features = ["std", "serde"] }
 mockall = { version = "0.15", default-features = false }
 observability = { git = "https://github.com/kamu-data/kamu-cli", tag = "v0.263.4", version = "0.263.4", default-features = false, features = [
     "opentelemetry",

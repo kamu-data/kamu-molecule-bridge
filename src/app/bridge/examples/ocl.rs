@@ -38,7 +38,7 @@ impl Config {
 #[tokio::main]
 async fn main() -> eyre::Result<()> {
     for path in ["src/app/bridge/examples/ocl.env", "ocl.env"] {
-        if dotenv::from_filename(path).is_ok() {
+        if dotenvy::from_filename(path).is_ok() {
             break;
         }
     }

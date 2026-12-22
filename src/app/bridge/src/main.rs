@@ -18,9 +18,12 @@ const DEFAULT_RUST_LOG: &str =
 fn main() -> eyre::Result<()> {
     init_error_reporting()?;
 
-    // FIXME: Not handling errors due to poor API that doesn't allow to easily
-    // differentiate .env file's absence from other errors
-    dotenv::dotenv().ok();
+    // Absence of .env file is fine, but a malformed one is an error
+    if let Err(err) = dotenvy::dotenv()
+        && !err.not_found()
+    {
+        return Err(err.into());
+    }
 
     let args = cli::Cli::parse();
 

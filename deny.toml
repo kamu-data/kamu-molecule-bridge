@@ -1,5 +1,20 @@
+[graph]
+# Only check platforms we release for or develop on.
+# Excludes Windows/Android-only crates (e.g. `windows-sys`, `windows-link`, `jni`)
+# which otherwise produce duplicate-version noise.
+targets = [
+    "x86_64-unknown-linux-gnu",
+    "aarch64-unknown-linux-gnu",
+    "aarch64-apple-darwin",
+]
+
+
 [bans]
 multiple-versions = "deny"
+skip = [
+    # alloy uses 0.14, while prost-derive (via observability -> opentelemetry-otlp) uses 0.15
+    { crate = "itertools@0.14", reason = "Waiting for alloy to upgrade to 0.15+" },
+]
 skip-tree = [
     { name = "base64" },
     { name = "convert_case" },
@@ -56,10 +71,10 @@ yanked = "deny"
 unused-ignored-advisory = "deny"
 
 ignore = [
-    # dotenv (Unmaintained)
-    # https://rustsec.org/advisories/RUSTSEC-2021-0141
-    "RUSTSEC-2021-0141",
-    # paste (Unmaintained)
-    # https://rustsec.org/advisories/RUSTSEC-2024-0436
-    "RUSTSEC-2024-0436",
+    # crypto-bigint 0.5 (Timing variability in constant-time operations)
+    # https://rustsec.org/advisories/RUSTSEC-2026-0387
+    # Fixed only in 0.7.x, but alloy depends on elliptic-curve 0.13 which requires ^0.5.
+    # Not exploitable here: the bridge does not sign anything or handle private keys,
+    # secp256k1 is only used by alloy for operations on public data.
+    "RUSTSEC-2026-0387",
 ]
