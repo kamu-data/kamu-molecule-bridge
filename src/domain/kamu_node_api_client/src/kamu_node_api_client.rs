@@ -121,6 +121,8 @@ pub enum MoleculeAccessLevel {
     // NOTE: plural variants only occur for molecule.dev / testnet
     #[serde(alias = "HOLDER", alias = "holders", alias = "HOLDERS")]
     Holder,
+    #[serde(alias = "RESTRICTED")]
+    Restricted,
 }
 
 #[derive(Debug)]

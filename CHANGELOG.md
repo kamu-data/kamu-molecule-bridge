@@ -14,6 +14,13 @@ Recommendation: for ease of reading, use the following format:
 ### Fixed
 -->
 
+## [Unreleased] - 2026-12-22
+### Added
+- Support for `molecule_access_level: "RESTRICTED"`
+### Changed
+- Upgraded to latest `rustc` and dependencies
+- Migrated from unmaintained crates `chrono -> jiff` and `dotenv -> dotenvy`
+
 ## [0.7.1] - 2026-10-05
 ### Fixed
 - Handle `molecule_access_level: null` in pre V2 API data rooms

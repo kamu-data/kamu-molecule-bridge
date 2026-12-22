@@ -1214,7 +1214,7 @@ fn partition_dataset_id_by_molecule_access_level<'a>(
         Access::Public | Access::Holder => {
             holder_file_dataset_ids.push(dataset_id);
         }
-        Access::Admin | Access::Admin2 => {
+        Access::Admin | Access::Admin2 | Access::Restricted => {
             owner_file_dataset_ids.push(dataset_id);
         }
     }
