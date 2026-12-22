@@ -1,7 +1,6 @@
 [package]
 name = "multisig_safe_wallet"
 version = { workspace = true }
-homepage = { workspace = true }
 repository = { workspace = true }
 authors = { workspace = true }
 readme = { workspace = true }

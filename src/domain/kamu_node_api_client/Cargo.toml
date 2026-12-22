@@ -1,7 +1,6 @@
 [package]
 name = "kamu_node_api_client"
 version = { workspace = true }
-homepage = { workspace = true }
 repository = { workspace = true }
 authors = { workspace = true }
 readme = { workspace = true }
