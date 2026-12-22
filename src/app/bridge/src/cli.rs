@@ -25,6 +25,8 @@ pub struct Cli {
 pub enum Command {
     Run(RunArgs),
     State(StateArgs),
+    /// Print detailed version information as JSON
+    Version(VersionArgs),
 }
 
 #[derive(Debug, clap::Args)]
@@ -36,3 +38,6 @@ pub struct RunArgs {
 
 #[derive(Debug, clap::Args)]
 pub struct StateArgs {}
+
+#[derive(Debug, clap::Args)]
+pub struct VersionArgs {}

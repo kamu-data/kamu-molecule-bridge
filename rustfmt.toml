@@ -1,21 +1,26 @@
 # Reference: https://rust-lang.github.io/rustfmt/?version=master
 edition = "2024"
 
-# Add newline breaks to string literals where necessary
-format_strings = true
+# NOTE: Options below marked "unstable" require nightly rustfmt. They are commented
+# out because the project (and CI) runs `cargo fmt` on the stable toolchain pinned
+# in `rust-toolchain.toml`, which ignores them with a warning. Uncomment if
+# formatting moves to nightly.
 
-# Ensure comments fit the `max_width` (ignores markdown headers and URLs).
-wrap_comments = true
+# Add newline breaks to string literals where necessary (unstable)
+# format_strings = true
 
-# Error if unable to get comments or string literals within `max_width`.
+# Ensure comments fit the `max_width` (ignores markdown headers and URLs) (unstable).
+# wrap_comments = true
+
+# Error if unable to get comments or string literals within `max_width` (unstable).
 # Without this option rustfmt often silently gives up formatting the entire file.
 # Setting it at least allows us to catch unformatted code in CI.
-error_on_unformatted = true
+# error_on_unformatted = true
 
 # Split imports into 3 groups, flatten to module-level granularity, and sort them.
-group_imports = "StdExternalCrate"
-imports_granularity = "Module"
-imports_layout = "HorizontalVertical"
+# group_imports = "StdExternalCrate" # unstable
+# imports_granularity = "Module" # unstable
+# imports_layout = "HorizontalVertical" # unstable
 reorder_imports = true
 
 # Collapse `Struct { x: x }` into `Struct { x }` when possible.

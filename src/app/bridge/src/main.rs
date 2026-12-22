@@ -24,6 +24,16 @@ fn main() -> eyre::Result<()> {
 
     let args = cli::Cli::parse();
 
+    // Handled before loading the config so that it works without one
+    if let cli::Command::Version(cli::VersionArgs {}) = args.command {
+        serde_json::to_writer_pretty(
+            std::io::stdout(),
+            &kamu_molecule_bridge::http_server::VERSION_INFO,
+        )?;
+        println!();
+        return Ok(());
+    }
+
     init_tls();
 
     // Loads configuration from env and optional config file.
@@ -91,6 +101,7 @@ async fn main_app(config: Config, args: cli::Cli) -> eyre::Result<()> {
             serde_json::to_writer(std::io::stdout(), &state)?;
             Ok(())
         }
+        cli::Command::Version(_) => unreachable!("Handled in main()"),
     }
 }
 
