@@ -14,7 +14,7 @@ Recommendation: for ease of reading, use the following format:
 ### Fixed
 -->
 
-## [Unreleased] - 2026-12-22
+## [0.8.0] - 2026-12-22
 ### Added
 - Support for `molecule_access_level: "RESTRICTED"`
 ### Changed
